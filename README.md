@@ -4,7 +4,7 @@
 
 A rule-based **expert system** that grades a batch of Ceylon cinnamon against **SLS 81:2021** and **ISO 6539:2014**, diagnoses quality problems, and decides whether the batch is ready for export to a chosen market.
 
-Built for **IT 3610 – Expert Systems** with the **[Experta](https://github.com/nilp0inter/experta)** shell (a Python port of CLIPS).
+Built for **CM 3610 – Expert Systems** with the **[Experta](https://github.com/nilp0inter/experta)** shell (a Python port of CLIPS).
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Experta](https://img.shields.io/badge/Shell-Experta%20(CLIPS)-8B4513)

@@ -1,6 +1,6 @@
 # CinnaGrade ES: Ceylon Cinnamon Grading & Export Quality Advisor
 
-An expert system for IT 3610 Expert Systems, built with the **Experta** shell (a Python port of CLIPS).
+An expert system for CM 3610 Expert Systems, built with the **Experta** shell (a Python port of CLIPS).
 
 ## Setup (Windows, Python 3.12)
 Experta 1.9.4 pins `frozendict==1.2`, which breaks on Python ≥ 3.10. Install it without its pins, then a
