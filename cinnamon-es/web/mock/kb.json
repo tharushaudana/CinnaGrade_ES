@@ -1,0 +1,164 @@
+{
+ "rules": [
+  {
+   "id": "r1",
+   "module": "grade",
+   "if": [
+    "form = quills",
+    "diameter ≤ 6 mm",
+    "quills_per_kg ≥ 45",
+    "foxing = 0 %"
+   ],
+   "then": "grade = Alba",
+   "cf": 1.0,
+   "source": "SLS 81:2021 Table 5"
+  },
+  {
+   "id": "r2",
+   "module": "grade",
+   "if": [
+    "form = quills",
+    "diameter ≤ 8 mm",
+    "quills_per_kg ≥ 35",
+    "foxing ≤ 5 %"
+   ],
+   "then": "grade = C5 Special",
+   "cf": 0.9,
+   "source": "SLS 81:2021 Table 5"
+  },
+  {
+   "id": "r3",
+   "module": "grade",
+   "if": [
+    "form = quills",
+    "diameter ≤ 10 mm",
+    "quills_per_kg ≥ 30",
+    "foxing ≤ 10 %"
+   ],
+   "then": "grade = C5 Special",
+   "cf": 1.0,
+   "source": "SLS 81:2021 Table 5"
+  },
+  {
+   "id": "r8",
+   "module": "authenticity",
+   "if": [
+    "cross_section = many_thin_layers"
+   ],
+   "then": "species = ceylon",
+   "cf": 0.9,
+   "source": "ISO 6539:2014"
+  },
+  {
+   "id": "r9",
+   "module": "authenticity",
+   "if": [
+    "cross_section = single_thick_layer"
+   ],
+   "then": "species = cassia (suspected)",
+   "cf": 0.85,
+   "source": "JRC 2025"
+  },
+  {
+   "id": "r17",
+   "module": "quality",
+   "if": [
+    "moisture ≤ 14 %"
+   ],
+   "then": "compliance(moisture) = pass",
+   "cf": 1.0,
+   "source": "SLS 81:2021"
+  },
+  {
+   "id": "r18",
+   "module": "quality",
+   "if": [
+    "moisture = unknown",
+    "snap_test = crisp"
+   ],
+   "then": "moisture_ok",
+   "cf": 0.9,
+   "source": "Grader heuristic"
+  },
+  {
+   "id": "r21",
+   "module": "quality",
+   "if": [
+    "extraneous > 1 %"
+   ],
+   "then": "compliance(extraneous) = fail",
+   "cf": 1.0,
+   "source": "SLS 81:2021 Table 2"
+  },
+  {
+   "id": "r27",
+   "module": "diagnosis",
+   "if": [
+    "foxing > 10 %",
+    "peel_delay > 24 h"
+   ],
+   "then": "cause = delayed peeling; remedy = peel within 24 h",
+   "cf": 0.7,
+   "source": "Expert heuristic"
+  },
+  {
+   "id": "r31",
+   "module": "export",
+   "if": [
+    "known(grade(G))",
+    "quality_ok",
+    "\\+ pre_export_certificate"
+   ],
+   "then": "verdict = conditional",
+   "cf": 0.9,
+   "source": "EDB export guide"
+  },
+  {
+   "id": "r35",
+   "module": "export",
+   "if": [
+    "role = exporter"
+   ],
+   "then": "advise EDB, SLSI and NPQS documents",
+   "cf": 1.0,
+   "source": "EDB"
+  },
+  {
+   "id": "r40",
+   "module": "identity",
+   "if": [
+    "market = eu"
+   ],
+   "then": "advise PGI eligibility check",
+   "cf": 0.9,
+   "source": "EU Reg. 2022/144"
+  }
+ ],
+ "questions": [
+  {
+   "attr": "form",
+   "text": "What form is the cinnamon batch in?",
+   "module": "identity"
+  },
+  {
+   "attr": "market",
+   "text": "Which market is the batch intended for?",
+   "module": "identity"
+  },
+  {
+   "attr": "diameter",
+   "text": "What is the maximum quill diameter?",
+   "module": "grade"
+  },
+  {
+   "attr": "foxing",
+   "text": "What percentage of the quill surface shows foxing (reddish-brown patches)?",
+   "module": "grade"
+  },
+  {
+   "attr": "moisture",
+   "text": "What is the moisture content of the batch?",
+   "module": "quality"
+  }
+ ]
+}

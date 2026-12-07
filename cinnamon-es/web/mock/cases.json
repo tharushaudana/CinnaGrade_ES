@@ -1,0 +1,29 @@
+[
+ {
+  "name": "C5 Special batch",
+  "description": "Good quills, foxing unknown",
+  "answers": {
+   "form": "quills",
+   "market": "eu",
+   "diameter": 9
+  }
+ },
+ {
+  "name": "Foxed, damp, fumigated batch",
+  "description": "Expected: not ready + diagnosis",
+  "answers": {
+   "form": "quills",
+   "market": "mexico",
+   "diameter": 14,
+   "foxing": 40,
+   "moisture": 18
+  }
+ },
+ {
+  "name": "Ground powder",
+  "description": "Different question path (no diameter)",
+  "answers": {
+   "form": "powder"
+  }
+ }
+]

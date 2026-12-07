@@ -1,0 +1,211 @@
+[
+ {
+  "status": "question",
+  "question": {
+   "attr": "form",
+   "module": "identity",
+   "text": "What form is the cinnamon batch in?",
+   "type": "menu",
+   "help": "Quills are the rolled, telescoped sticks; quillings are broken quill pieces.",
+   "label": "Product form",
+   "options": [
+    {
+     "value": "quills",
+     "label": "Whole quills"
+    },
+    {
+     "value": "quillings",
+     "label": "Quillings (broken pieces)"
+    },
+    {
+     "value": "featherings",
+     "label": "Featherings"
+    },
+    {
+     "value": "chips",
+     "label": "Chips"
+    },
+    {
+     "value": "powder",
+     "label": "Ground powder"
+    }
+   ]
+  },
+  "why": [
+   {
+    "rule": "r1",
+    "goal": "grade = Alba",
+    "text": "IF form = quills AND diameter ≤ 6 mm AND quills_per_kg ≥ 45 AND foxing = 0 % THEN grade = Alba (CF 1.0)"
+   }
+  ],
+  "progress": {
+   "answered": 0,
+   "module": "identity",
+   "modules": [
+    "identity",
+    "authenticity",
+    "grade",
+    "quality",
+    "diagnosis",
+    "export"
+   ]
+  },
+  "facts": []
+ },
+ {
+  "status": "question",
+  "question": {
+   "attr": "market",
+   "module": "identity",
+   "text": "Which market is the batch intended for?",
+   "type": "menu",
+   "help": "Market rules differ (e.g. SO2 limits in the EU).",
+   "label": "Target market",
+   "options": [
+    {
+     "value": "eu",
+     "label": "European Union"
+    },
+    {
+     "value": "mexico",
+     "label": "Mexico / Latin America"
+    },
+    {
+     "value": "usa",
+     "label": "USA"
+    },
+    {
+     "value": "local",
+     "label": "Local market"
+    }
+   ]
+  },
+  "why": [
+   {
+    "rule": "r40",
+    "goal": "export documents required",
+    "text": "IF market = eu THEN advise PGI eligibility check (CF 0.9)"
+   }
+  ],
+  "progress": {
+   "answered": 1,
+   "module": "identity",
+   "modules": [
+    "identity",
+    "authenticity",
+    "grade",
+    "quality",
+    "diagnosis",
+    "export"
+   ]
+  },
+  "facts": []
+ },
+ {
+  "status": "question",
+  "question": {
+   "attr": "diameter",
+   "module": "grade",
+   "text": "What is the maximum quill diameter?",
+   "type": "number",
+   "help": "Measure the widest quill in a sample of 10 with a ruler or calipers.",
+   "label": "Max diameter",
+   "unit": "mm",
+   "min": 0,
+   "max": 60
+  },
+  "why": [
+   {
+    "rule": "r3",
+    "goal": "grade = C5 Special",
+    "text": "IF form = quills AND diameter ≤ 10 mm AND quills_per_kg ≥ 30 AND foxing ≤ 10 % THEN grade = C5 Special (CF 1.0)"
+   },
+   {
+    "rule": "r30",
+    "goal": "export verdict",
+    "text": "IF known(grade(G)) AND quality_ok THEN verdict = ready (CF 0.95)"
+   }
+  ],
+  "progress": {
+   "answered": 2,
+   "module": "grade",
+   "modules": [
+    "identity",
+    "authenticity",
+    "grade",
+    "quality",
+    "diagnosis",
+    "export"
+   ]
+  },
+  "facts": []
+ },
+ {
+  "status": "question",
+  "question": {
+   "attr": "foxing",
+   "module": "grade",
+   "text": "What percentage of the quill surface shows foxing (reddish-brown patches)?",
+   "type": "number",
+   "help": "Foxing comes from delayed peeling or slow drying. If unsure, choose Unknown; a default will be assumed with reduced certainty.",
+   "label": "Foxing",
+   "unit": "%",
+   "min": 0,
+   "max": 100
+  },
+  "why": [
+   {
+    "rule": "r3",
+    "goal": "grade = C5 Special",
+    "text": "IF form = quills AND diameter ≤ 10 mm AND quills_per_kg ≥ 30 AND foxing ≤ 10 % THEN grade = C5 Special (CF 1.0)"
+   }
+  ],
+  "progress": {
+   "answered": 3,
+   "module": "grade",
+   "modules": [
+    "identity",
+    "authenticity",
+    "grade",
+    "quality",
+    "diagnosis",
+    "export"
+   ]
+  },
+  "facts": []
+ },
+ {
+  "status": "question",
+  "question": {
+   "attr": "moisture",
+   "module": "quality",
+   "text": "What is the moisture content of the batch?",
+   "type": "number",
+   "help": "SLS 81 maximum is 14 %. Unknown leads to a snap-test question instead.",
+   "label": "Moisture",
+   "unit": "%",
+   "min": 0,
+   "max": 60
+  },
+  "why": [
+   {
+    "rule": "r17",
+    "goal": "moisture within limit",
+    "text": "IF moisture ≤ 14 % THEN compliance(moisture) = pass (CF 1.0)"
+   }
+  ],
+  "progress": {
+   "answered": 4,
+   "module": "quality",
+   "modules": [
+    "identity",
+    "authenticity",
+    "grade",
+    "quality",
+    "diagnosis",
+    "export"
+   ]
+  },
+  "facts": []
+ }
+]

@@ -1,0 +1,23 @@
+# Ignore everything by default, then allow only the project sources
+/*
+!/.gitignore
+!/README.md
+!/screenshots/
+!/cinnamon-es/
+!/docs/
+
+# Internal planning notes and senior project material
+/docs/PLAN.md
+/docs/VIDEO_SCRIPT.md
+/docs/research/01-senior-projects.md
+/docs/research/02-lecture-concepts.md
+
+# Python / editor junk
+__pycache__/
+*.pyc
+.venv/
+*.pdf
+*.pptx
+*.mp4
+*.wav
+*.mp3

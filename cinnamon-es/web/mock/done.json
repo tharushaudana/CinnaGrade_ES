@@ -1,0 +1,322 @@
+{
+ "status": "done",
+ "progress": {
+  "answered": 5,
+  "module": "export",
+  "modules": [
+   "identity",
+   "authenticity",
+   "grade",
+   "quality",
+   "diagnosis",
+   "export"
+  ]
+ },
+ "facts": [],
+ "results": {
+  "grade": {
+   "value": "C5 Special",
+   "code": "c5_special",
+   "cf": 0.7,
+   "how": {
+    "fact": "grade = C5 Special",
+    "cf": 0.7,
+    "rule": "r3",
+    "rule_text": "IF form = quills AND diameter ≤ 10 mm AND quills_per_kg ≥ 30 AND foxing ≤ 10 % THEN grade = C5 Special (CF 1.0)",
+    "source": "SLS 81:2021 Table 5",
+    "conditions": [
+     {
+      "text": "form = quills",
+      "cf": 1.0,
+      "from": "user",
+      "how": null
+     },
+     {
+      "text": "diameter = 9 mm (≤ 10)",
+      "cf": 1.0,
+      "from": "user",
+      "how": null
+     },
+     {
+      "text": "quills_per_kg = 34 (≥ 30)",
+      "cf": 1.0,
+      "from": "user",
+      "how": null
+     },
+     {
+      "text": "foxing = 10 % (≤ 10) [assumed]",
+      "cf": 0.7,
+      "from": "assumed",
+      "how": null
+     }
+    ]
+   }
+  },
+  "conflict_set": [
+   {
+    "rule": "r3",
+    "conclusion": "C5 Special",
+    "cf": 1.0,
+    "priority": 3,
+    "selected": true
+   },
+   {
+    "rule": "r4",
+    "conclusion": "C5",
+    "cf": 1.0,
+    "priority": 4,
+    "selected": false
+   },
+   {
+    "rule": "r6",
+    "conclusion": "C4",
+    "cf": 1.0,
+    "priority": 6,
+    "selected": false
+   },
+   {
+    "rule": "r12",
+    "conclusion": "M5",
+    "cf": 0.9,
+    "priority": 9,
+    "selected": false
+   }
+  ],
+  "verdict": {
+   "code": "conditional",
+   "label": "Conditionally ready for export",
+   "cf": 0.63,
+   "how": {
+    "fact": "verdict = conditional",
+    "cf": 0.63,
+    "rule": "r31",
+    "rule_text": "IF known(grade(G)) AND quality_ok AND \\+ pre_export_certificate THEN verdict = conditional (CF 0.9)",
+    "source": "EDB export guide",
+    "conditions": [
+     {
+      "text": "grade = C5 Special",
+      "cf": 0.7,
+      "from": "rule",
+      "how": {
+       "fact": "grade = C5 Special",
+       "cf": 0.7,
+       "rule": "r3",
+       "rule_text": "IF form = quills AND diameter ≤ 10 mm AND quills_per_kg ≥ 30 AND foxing ≤ 10 % THEN grade = C5 Special (CF 1.0)",
+       "source": "SLS 81:2021 Table 5",
+       "conditions": [
+        {
+         "text": "form = quills",
+         "cf": 1.0,
+         "from": "user",
+         "how": null
+        },
+        {
+         "text": "diameter = 9 mm (≤ 10)",
+         "cf": 1.0,
+         "from": "user",
+         "how": null
+        },
+        {
+         "text": "quills_per_kg = 34 (≥ 30)",
+         "cf": 1.0,
+         "from": "user",
+         "how": null
+        },
+        {
+         "text": "foxing = 10 % (≤ 10) [assumed]",
+         "cf": 0.7,
+         "from": "assumed",
+         "how": null
+        }
+       ]
+      }
+     },
+     {
+      "text": "quality_ok",
+      "cf": 0.9,
+      "from": "rule",
+      "how": {
+       "fact": "quality_ok",
+       "cf": 0.9,
+       "rule": "r25",
+       "rule_text": "IF moisture_ok AND no_mould AND no_insects THEN quality_ok (CF 1.0)",
+       "source": "SLS 81:2021 §5",
+       "conditions": [
+        {
+         "text": "moisture_ok",
+         "cf": 0.9,
+         "from": "rule",
+         "how": {
+          "fact": "moisture_ok",
+          "cf": 0.9,
+          "rule": "r18",
+          "rule_text": "IF moisture = unknown AND snap_test = crisp THEN moisture_ok (CF 0.9)",
+          "source": "Grader heuristic",
+          "conditions": [
+           {
+            "text": "moisture = unknown",
+            "cf": 1.0,
+            "from": "unknown",
+            "how": null
+           },
+           {
+            "text": "snap_test = crisp",
+            "cf": 1.0,
+            "from": "user",
+            "how": null
+           }
+          ]
+         }
+        },
+        {
+         "text": "mould = none",
+         "cf": 1.0,
+         "from": "user",
+         "how": null
+        },
+        {
+         "text": "insects = none",
+         "cf": 1.0,
+         "from": "user",
+         "how": null
+        }
+       ]
+      }
+     },
+     {
+      "text": "pre_export_certificate = no",
+      "cf": 1.0,
+      "from": "user",
+      "how": null
+     }
+    ]
+   }
+  },
+  "conclusions": [
+   {
+    "module": "authenticity",
+    "kind": "pass",
+    "text": "Multi-layered cross-section is consistent with Ceylon cinnamon (C. verum).",
+    "cf": 0.9,
+    "rule": "r8",
+    "how": {
+     "fact": "species = ceylon",
+     "cf": 0.9,
+     "rule": "r8",
+     "rule_text": "IF cross_section = many_thin_layers THEN species = ceylon (CF 0.9)",
+     "source": "ISO 6539:2014",
+     "conditions": [
+      {
+       "text": "cross_section = many_thin_layers",
+       "cf": 1.0,
+       "from": "user",
+       "how": null
+      }
+     ]
+    }
+   },
+   {
+    "module": "quality",
+    "kind": "pass",
+    "text": "Moisture within the SLS 81 limit (snap test crisp).",
+    "cf": 0.9,
+    "rule": "r18",
+    "how": {
+     "fact": "moisture_ok",
+     "cf": 0.9,
+     "rule": "r18",
+     "rule_text": "IF moisture = unknown AND snap_test = crisp THEN moisture_ok (CF 0.9)",
+     "source": "Grader heuristic",
+     "conditions": [
+      {
+       "text": "moisture = unknown",
+       "cf": 1.0,
+       "from": "unknown",
+       "how": null
+      },
+      {
+       "text": "snap_test = crisp",
+       "cf": 1.0,
+       "from": "user",
+       "how": null
+      }
+     ]
+    }
+   },
+   {
+    "module": "quality",
+    "kind": "warn",
+    "text": "Volatile oil not tested: a lab report is recommended for EU buyers.",
+    "cf": 0.8,
+    "rule": "r22",
+    "how": null
+   },
+   {
+    "module": "quality",
+    "kind": "fail",
+    "text": "Extraneous matter above 1 %: clean and re-sort the batch.",
+    "cf": 1.0,
+    "rule": "r21",
+    "how": {
+     "fact": "compliance(extraneous) = fail",
+     "cf": 1.0,
+     "rule": "r21",
+     "rule_text": "IF extraneous > 1 % THEN compliance(extraneous) = fail (CF 1.0)",
+     "source": "SLS 81:2021 Table 2",
+     "conditions": [
+      {
+       "text": "extraneous = 2 % (> 1)",
+       "cf": 1.0,
+       "from": "user",
+       "how": null
+      }
+     ]
+    }
+   },
+   {
+    "module": "diagnosis",
+    "kind": "advice",
+    "text": "Foxing is often caused by delayed peeling after harvest; peel within 24 h.",
+    "cf": 0.7,
+    "rule": "r27",
+    "how": null
+   },
+   {
+    "module": "export",
+    "kind": "info",
+    "text": "Required: EDB registration, SLSI pre-export certificate, NPQS phytosanitary certificate.",
+    "cf": 1.0,
+    "rule": "r35",
+    "how": null
+   },
+   {
+    "module": "export",
+    "kind": "advice",
+    "text": "Eligible for the 'Pure Ceylon Cinnamon' lion logo and EU PGI labelling.",
+    "cf": 0.9,
+    "rule": "r41",
+    "how": null
+   }
+  ],
+  "alternatives": [
+   {
+    "text": "C5 (next coarser grade) if foxing turns out higher than 10 %",
+    "cf": 0.6
+   },
+   {
+    "text": "If you reduce foxing below 5 % you could reach C5 Special with full certainty",
+    "cf": 0.5
+   }
+  ],
+  "assumptions": [
+   {
+    "attr": "foxing",
+    "text": "Foxing unknown: assumed 10% (CF × 0.7)"
+   },
+   {
+    "attr": "moisture",
+    "text": "Moisture unknown: asked fallback snap test instead"
+   }
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CinnaGrade ES: Ceylon Cinnamon Grading &amp; Export Quality Advisor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%237b3f1d%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#7b3f1d"/>
+        <path d="M11 27c4-10 10-15 18-15" stroke="#f6e7cf" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M13 30c4-8 9-12 16-12" stroke="#d9a066" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>CinnaGrade ES</h1>
+        <p class="subtitle">Ceylon Cinnamon Grading &amp; Export Quality Advisor</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="consult" role="tab">Consult</button>
+      <button class="tab" data-tab="kb" role="tab">Knowledge Base</button>
+      <button class="tab" data-tab="about" role="tab">About</button>
+    </nav>
+    <span id="mock-badge" class="mock-badge hidden">MOCK DATA</span>
+  </header>
+
+  <main>
+    <!-- ===================== CONSULT ===================== -->
+    <section id="tab-consult" class="tab-panel active">
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+
+      <!-- Start screen -->
+      <div id="start-screen" class="start-screen">
+        <div class="card hero">
+          <h2>Grade a cinnamon batch and check export readiness</h2>
+          <p>The expert system will ask one question at a time and only what it needs (backward chaining).
+            Answer <strong>Unknown</strong> whenever you are not sure; the system will ask a fallback question,
+            assume a default with reduced certainty, or ignore the item. Use <strong>Why?</strong> to see the rule
+            being tried and <strong>How?</strong> on any conclusion to see the proof.</p>
+          <button id="btn-start" class="btn btn-primary btn-lg">Start consultation</button>
+        </div>
+        <div class="card">
+          <h3>Sample batches</h3>
+          <p class="muted">Pre-fill the answers of a sample batch and run the engine.</p>
+          <div id="case-list" class="case-list"><p class="muted">Loading sample cases…</p></div>
+        </div>
+      </div>
+
+      <!-- Consultation -->
+      <div id="consult-screen" class="hidden">
+        <ol id="progress" class="progress"></ol>
+        <div class="consult-grid">
+          <div class="consult-main">
+            <div id="question-area"></div>
+            <div id="results-area"></div>
+          </div>
+          <aside class="wm-panel card">
+            <h3>Working memory <span class="muted small">(dynamic knowledge)</span></h3>
+            <p class="muted small">Facts established in this consultation. The rules in the Knowledge Base are the static knowledge.</p>
+            <ul id="wm-list" class="wm-list"></ul>
+            <div class="legend small">
+              <span class="badge src-user">user</span> answered
+              <span class="badge src-assumed">assumed</span> default
+              <span class="badge src-unknown">unknown</span> not known
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KNOWLEDGE BASE ===================== -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="card">
+        <h2>Knowledge Base <span class="muted small">(static knowledge: production rules with certainty factors)</span></h2>
+        <p class="muted">Every rule is <code>IF conditions THEN conclusion</code> with a certainty factor (CF) and its source.
+          The inference engine reads these rules; it does not contain any domain knowledge itself.</p>
+        <div class="kb-controls">
+          <input id="kb-search" type="search" placeholder="Search rules (id, condition, conclusion, source)…" aria-label="Search rules">
+          <div id="kb-modules" class="chip-row"></div>
+        </div>
+        <div id="kb-count" class="muted small"></div>
+        <div class="table-wrap">
+          <table class="kb-table">
+            <thead><tr><th>ID</th><th>Module</th><th>IF</th><th>THEN</th><th>CF</th><th>Source</th></tr></thead>
+            <tbody id="kb-body"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <details id="kb-questions-wrap" class="kb-questions">
+          <summary>Askable questions</summary>
+          <ul id="kb-questions"></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="tab-about" class="tab-panel">
+      <div class="card">
+        <h2>Architecture</h2>
+        <div class="arch">
+          <div class="arch-box arch-ui">
+            <h4>User Interface</h4>
+            <ul>
+              <li>Web UI (this page)</li>
+              <li>One question per step</li>
+              <li>Why? / How? explanations</li>
+              <li>Results dashboard, KB browser</li>
+              <li>Console mode (<code>python cli.py</code>)</li>
+            </ul>
+          </div>
+          <div class="arch-arrow"><span>JSON<br>/api/*</span><div class="arrows">&#8644;</div></div>
+          <div class="arch-box arch-ie">
+            <h4>Inference Engine <span class="muted small">(search · Experta)</span></h4>
+            <ul>
+              <li>Forward chaining (Rete pattern matcher)</li>
+              <li>Goal-directed question rules (ask only what is needed)</li>
+              <li>Conflict set + conflict resolution</li>
+              <li>Missing info: ask / assume / ignore</li>
+              <li>CF propagation (MYCIN combination)</li>
+              <li>WHY (rule chain) / HOW (proof tree)</li>
+            </ul>
+          </div>
+          <div class="arch-arrow"><span>reads</span><div class="arrows">&#8644;</div></div>
+          <div class="arch-box arch-kb">
+            <h4>Knowledge Base <span class="muted small">(KR)</span></h4>
+            <div class="kb-mod static">
+              <strong>Static knowledge module</strong>
+              <span>Production rules + CF, askable questions, advice (SLS 81, ISO 6539, EDB)</span>
+            </div>
+            <div class="kb-mod dynamic">
+              <strong>Dynamic knowledge module</strong>
+              <span>Working memory: user answers, assumed and derived facts for this batch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="card">
+          <h3>ES shell: Experta</h3>
+          <p>Experta is a Python port of CLIPS: production rules (<code>@Rule</code>), facts in working memory,
+            a Rete matcher, and an agenda (the conflict set) ordered by <em>salience</em> (conflict resolution).
+            It runs forward chaining; question rules make it goal-directed, so a question is asked only when a
+            rule needs the answer. The engine is stateless: this page sends all answers on every step, the engine
+            is reset, the answers are declared as facts and it runs until it needs a new fact or reaches its conclusions.</p>
+          <p class="muted small">Task type: analysis (classification and diagnosis), with an advisory synthesis part (remedies and export paperwork).</p>
+        </div>
+        <div class="card">
+          <h3>Knowledge sources &amp; credits</h3>
+          <ul class="sources">
+            <li><strong>SLS 81:2021</strong>: Sri Lanka Standard Specification for Cinnamon (quill grades, Table 5; chemical limits)</li>
+            <li><strong>ISO 6539:2014</strong>: Cinnamon (<em>Cinnamomum zeylanicum</em> Blume): Specification</li>
+            <li><strong>Sri Lanka Export Development Board (EDB)</strong>: export procedures, "Pure Ceylon Cinnamon" logo</li>
+            <li>EU Regulation 2022/144: "Ceylon Cinnamon" Protected Geographical Indication</li>
+          </ul>
+          <p class="muted small">Heuristic cause/remedy rules are rules of thumb and carry CF &lt; 1.0. This is a university
+            assignment (IT 3610 Expert Systems) and not an official grading service.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer muted small">CinnaGrade ES · IT 3610 Expert Systems · Experta (Python/CLIPS-style) backend</footer>
+
+  <script src="figures.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
